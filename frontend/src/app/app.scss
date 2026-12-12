@@ -1,0 +1,15 @@
+:host { display: block; min-height: 100vh; }
+.topbar { align-items: center; backdrop-filter: blur(18px); background: rgba(8, 11, 20, .78); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: .9rem 4vw; position: sticky; top: 0; z-index: 20; }
+.brand { align-items: center; color: var(--text); display: inline-flex; gap: .65rem; text-decoration: none; }
+.brand strong, .brand small { display: block; font-family: 'Space Grotesk', Inter, sans-serif; line-height: 1; }
+.brand strong { font-size: .95rem; letter-spacing: .12em; }
+.brand small { color: var(--primary-bright); font-size: .5rem; letter-spacing: .48em; margin-top: .35rem; }
+.brand-mark { align-items: center; background: linear-gradient(135deg, var(--primary), var(--blue)); border-radius: 11px; box-shadow: 0 0 24px rgba(139, 92, 246, .35); display: inline-flex; font-size: 1.1rem; height: 36px; justify-content: center; width: 36px; }
+nav { align-items: center; display: flex; gap: 1.25rem; } nav a { color: var(--muted); font-size: .85rem; font-weight: 600; text-decoration: none; transition: color .2s ease; } nav a:hover { color: var(--text); }
+.user-pill { align-items: center; background: rgba(21, 27, 46, .85); border: 1px solid var(--line); border-radius: 999px; color: #dbe4f2; display: inline-flex; font-size: .78rem; gap: .45rem; padding: .5rem .75rem; }
+.status-dot { background: var(--success); border-radius: 50%; box-shadow: 0 0 10px rgba(34, 197, 94, .75); height: 7px; width: 7px; }
+.logout-button { min-height: 44px; padding: .4rem .75rem; white-space: nowrap; font-size: .8rem; }
+.page-shell { margin: 0 auto; max-width: 1240px; padding: 3.5rem 4vw 5rem; }
+.auth-card { margin: 4rem auto; max-width: 480px; } .auth-card h1 { font-size: 2.8rem; }
+form { display: grid; gap: 1rem; margin: 1.5rem 0; } .auth-link { display: block; text-align: center; }
+@media (max-width: 700px) { .topbar { align-items: flex-start; gap: 1rem; } nav { flex-wrap: wrap; gap: .65rem .9rem; justify-content: flex-end; } nav a { font-size: .75rem; } .user-pill { display: none; } .page-shell { padding-top: 2.25rem; } }

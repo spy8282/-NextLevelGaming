@@ -1,0 +1,49 @@
+contracts:
+  - name: customer-login
+    unit: authentication
+    type: rest
+    stability: frozen
+    source_loc: "frontend/src/app/core/auth.service.ts:14"
+    contract:
+      method: POST
+      path: /api/auth/login
+      request: "{ email: string, password: string }"
+      response: "{ token, name, email, role }"
+      error: "401 string message; network/timeout surfaced as unavailable"
+      auth: none
+    target_contract:
+      method: "POST /api/auth/login"
+      notes: "UI may change; request and response contract must remain unchanged."
+    semantic_divergence: []
+  - name: booking-create
+    unit: customer-booking
+    type: rest
+    stability: frozen
+    source_loc: "frontend/src/app/core/booking.service.ts:13"
+    contract:
+      method: POST
+      path: /api/bookings
+      request: "CreateBookingRequest with screen, controllers, date, start/end times, and player names"
+      response: Booking
+      error: "400 validation, 409 overlap, 401/403 auth, network timeout"
+      auth: "Bearer JWT"
+    target_contract:
+      method: "POST /api/bookings"
+      notes: "Booking UI must preserve one-hour slot rules and error meanings."
+    semantic_divergence: []
+  - name: admin-management
+    unit: admin-operations
+    type: rest
+    stability: frozen
+    source_loc: "frontend/src/app/core/admin.service.ts:12"
+    contract:
+      method: "GET/POST/PUT/DELETE"
+      path: /api/admin/*
+      request: "Existing admin service request shapes"
+      response: "Bookings, revenue summary, pricing, and operating hours"
+      error: "401/403 and backend error body"
+      auth: "Bearer JWT with Admin role"
+    target_contract:
+      method: "Existing /api/admin/* endpoints"
+      notes: "Admin redesign must not invent tournament, payment, or report endpoints."
+    semantic_divergence: []

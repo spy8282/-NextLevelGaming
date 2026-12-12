@@ -1,0 +1,35 @@
+unit: authentication
+side_effects:
+  - source_loc: "frontend/src/app/core/auth.service.ts:17"
+    effect: "Persist successful AuthResponse in localStorage under nextlevel-auth and update currentUser."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/auth/auth.component.ts:38"
+    effect: "Navigate to customer or admin route after successful authentication."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/app/features/auth/auth.component.ts:33"
+    condition: "registerMode"
+    behavior: "Use register payload and show registration labels."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/auth/auth.component.ts:39"
+    condition: "requestedUrl is /admin and result role is not Admin"
+    behavior: "Log out and show the provisioned-admin message."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/app/features/auth/auth.component.ts:45"
+    trigger: "timeout or network status 0"
+    outcome: "Show API/database unavailable guidance."
+    contract: "User-visible error message; no silent failure."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/auth/auth.component.ts:48"
+    trigger: "non-success API response"
+    outcome: "Show backend error body or fallback message."
+    contract: "Preserve backend error text."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "frontend/src/app/features/auth/auth.component.ts:33"
+    scope: "One login/register request with an eight-second timeout race."
+    isolation: "none"
+    must_preserve: true

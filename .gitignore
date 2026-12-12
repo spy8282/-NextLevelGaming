@@ -1,0 +1,12 @@
+**/node_modules/
+**/dist/
+**/.angular/
+**/bin/
+**/obj/
+**/.vs/
+*.log
+.env
+.env.*
+!.env.example
+/.github/modernize/.runtime/
+/backend/src/NextLevelGaming.Api/appsettings.json

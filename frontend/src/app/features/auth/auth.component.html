@@ -1,0 +1,75 @@
+<section class="auth-layout" aria-labelledby="auth-heading">
+  <app-auth-showcase />
+
+  <div class="auth-panel">
+    <h2 id="auth-heading">{{ registerMode ? 'Create your account' : 'Sign in to play' }}</h2>
+    <p class="muted">{{ registerMode ? 'Create an account to book your first session.' : 'Manage your bookings and reserve your next session.' }}</p>
+
+    <form #authForm="ngForm" (ngSubmit)="submit(authForm)" novalidate [attr.aria-busy]="busy()">
+      @if (registerMode) {
+        <div class="auth-field">
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" type="text" name="name" autocomplete="name" [(ngModel)]="name" #nameField="ngModel" minlength="2" required
+            [attr.aria-invalid]="(nameField.touched || authForm.submitted) && name.trim().length < 2" aria-describedby="auth-name-error" />
+          @if ((nameField.touched || authForm.submitted) && name.trim().length < 2) { <p id="auth-name-error" class="field-error">Enter at least two characters for your name.</p> }
+        </div>
+      }
+
+      <div class="auth-field">
+        <label for="auth-email">Email address</label>
+        <div class="input-wrap">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 6.5 5.2a2.5 2.5 0 0 0 3 0L20 7"/></svg>
+          <input id="auth-email" type="email" name="email" autocomplete="email" [(ngModel)]="email" #emailField="ngModel" email required placeholder="you@example.com"
+            [attr.aria-invalid]="emailField.invalid && (emailField.touched || authForm.submitted)" aria-describedby="auth-email-error" />
+        </div>
+        @if (emailField.invalid && (emailField.touched || authForm.submitted)) { <p id="auth-email-error" class="field-error">Enter a valid email address.</p> }
+      </div>
+
+      <div class="auth-field">
+        <label for="auth-password">Password</label>
+        <div class="input-wrap with-toggle">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+          <input id="auth-password" [type]="showPassword() ? 'text' : 'password'" name="password" [attr.autocomplete]="registerMode ? 'new-password' : 'current-password'"
+            [(ngModel)]="password" #passwordField="ngModel" [minlength]="registerMode ? 8 : 0" required
+            [attr.aria-invalid]="passwordField.invalid && (passwordField.touched || authForm.submitted)"
+            [attr.aria-describedby]="registerMode ? 'auth-password-hint auth-password-error' : 'auth-password-error'" />
+          <button type="button" class="password-toggle" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" aria-controls="auth-password" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Hide' : 'Show' }}</button>
+        </div>
+        @if (registerMode) {
+          <div class="strength" [attr.data-strength]="strength">
+            <meter min="0" max="3" [value]="strength" [attr.aria-label]="'Password strength, ' + strengthLabel"></meter>
+            <p id="auth-password-hint">{{ password ? 'Strength · ' + strengthLabel : 'Use at least 8 characters.' }}</p>
+          </div>
+        }
+        @if (passwordField.invalid && (passwordField.touched || authForm.submitted)) {
+          <p id="auth-password-error" class="field-error">{{ registerMode ? 'Use at least 8 characters for your password.' : 'Enter your password.' }}</p>
+        }
+      </div>
+
+      @if (registerMode) {
+        <div class="auth-field">
+          <label for="auth-confirmation">Confirm password</label>
+          <div class="input-wrap with-toggle confirmation">
+            <input id="auth-confirmation" [type]="showConfirmation() ? 'text' : 'password'" name="confirmation" autocomplete="new-password"
+              [(ngModel)]="confirmation" #confirmationField="ngModel" required aria-describedby="auth-confirmation-error"
+              [attr.aria-invalid]="(confirmationField.touched || authForm.submitted) && (!confirmation || confirmation !== password)" />
+            <button type="button" class="password-toggle" [attr.aria-label]="showConfirmation() ? 'Hide password confirmation' : 'Show password confirmation'"
+              aria-controls="auth-confirmation" (click)="showConfirmation.set(!showConfirmation())">{{ showConfirmation() ? 'Hide' : 'Show' }}</button>
+          </div>
+          @if ((confirmationField.touched || authForm.submitted) && (!confirmation || confirmation !== password)) {
+            <p id="auth-confirmation-error" class="field-error">{{ confirmation ? 'Passwords must match.' : 'Confirm your password.' }}</p>
+          }
+        </div>
+      }
+
+      @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
+      <button class="button auth-submit" type="submit" [disabled]="busy()">
+        @if (busy()) { <span class="auth-spinner" aria-hidden="true"></span> }
+        {{ busy() ? (registerMode ? 'Creating account…' : 'Signing in…') : (registerMode ? 'Create account' : 'Sign in') }}
+      </button>
+    </form>
+    <p class="auth-switch">{{ registerMode ? 'Already registered?' : 'New to NextLevel Gaming?' }}
+      <a [routerLink]="registerMode ? '/login' : '/register'" queryParamsHandling="preserve">{{ registerMode ? 'Sign in' : 'Create an account' }}</a>
+    </p>
+  </div>
+</section>

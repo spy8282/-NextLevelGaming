@@ -1,0 +1,15 @@
+unit: admin-operations
+bindings:
+  - type: route-declaration
+    name: "/admin with adminGuard"
+    source_loc: "frontend/src/app/app.routes.ts:11"
+    target: "AdminDashboardComponent"
+    must_appear_in_target: true
+    notes: "Admin role remains required."
+  - type: di-registration
+    name: "AdminService providedIn root"
+    source_loc: "frontend/src/app/core/admin.service.ts:9"
+    target: "AdminService"
+    must_appear_in_target: true
+    notes: "Preserve existing admin REST calls."
+runtime_config: []

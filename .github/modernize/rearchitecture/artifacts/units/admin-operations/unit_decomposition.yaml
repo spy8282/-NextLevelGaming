@@ -1,0 +1,7 @@
+unit: admin-operations
+commit: false
+candidate_splits:
+  - id: "frontend/src/app/features/admin/admin-dashboard.component.ts:1"
+    drivers: [concern_split, lifecycle_split, nfr_split]
+    rationale: "The admin page mixes KPI reporting, booking actions, settings editing, polling, confirmation dialogs, and toast lifecycle; separating these improves maintainability and responsive behavior."
+    source_slice: {file: frontend/src/app/features/admin/admin-dashboard.component.ts, lines: [1, 48]}

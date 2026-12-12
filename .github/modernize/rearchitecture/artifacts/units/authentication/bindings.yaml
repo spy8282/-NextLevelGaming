@@ -1,0 +1,15 @@
+unit: authentication
+bindings:
+  - type: route-declaration
+    name: "/login and /register"
+    source_loc: "frontend/src/app/app.routes.ts:8"
+    target: "AuthComponent"
+    must_appear_in_target: true
+    notes: "Preserve mode route data."
+  - type: di-registration
+    name: "AuthService providedIn root"
+    source_loc: "frontend/src/app/core/auth.service.ts:6"
+    target: "AuthService"
+    must_appear_in_target: true
+    notes: "Keep one shared session service."
+runtime_config: []

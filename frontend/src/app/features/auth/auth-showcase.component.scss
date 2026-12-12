@@ -1,0 +1,67 @@
+:host { display: grid; min-width: 0; }
+
+.auth-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  min-height: 35rem;
+  padding: clamp(1.5rem, 4.5vw, 3.6rem);
+  border: 1px solid #574080;
+  border-radius: 25px;
+  background: linear-gradient(155deg, #161228, #0c1324 65%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 25% -10% -10%;
+    z-index: -1;
+    background: radial-gradient(ellipse at 65% 54%, #6042a185, transparent 62%), radial-gradient(ellipse at 25% 65%, #2355ac70, transparent 52%);
+    animation: ambient-shift 14s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+}
+
+.auth-showcase-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 26rem;
+  h1 { font-size: clamp(2.65rem, 5.2vw, 4.65rem); line-height: 1; margin: .6rem 0 0; text-shadow: 0 4px 22px #0d1021; }
+  h1 span { display: block; color: #cbb4ff; }
+  .eyebrow { color: #d5c3ff; }
+}
+
+.controller-position {
+  position: absolute;
+  right: 1%;
+  bottom: 3%;
+  width: min(89%, 34rem);
+  transform: translate(var(--art-x, 0), var(--art-y, 0));
+  transition: transform 240ms ease-out;
+  pointer-events: none;
+}
+
+.auth-controller {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse at center, #000 49%, #000e 63%, transparent 82%);
+  animation: controller-float 8s ease-in-out infinite;
+}
+
+@keyframes controller-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes ambient-shift { to { transform: translate(5%, -4%) scale(1.08); } }
+
+@media (max-width: 750px) {
+  .auth-showcase { align-items: center; min-height: 8.3rem; padding: 1rem 1.2rem; }
+  .auth-showcase-copy h1 { font-size: clamp(1.55rem, 7vw, 2.55rem); }
+  .auth-showcase-copy .eyebrow { margin: 0; }
+  .controller-position { width: min(45%, 14rem); right: 2%; bottom: 5%; opacity: .65; }
+  .controller-position, .input-wrap input, .auth-submit, .password-toggle { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-showcase::before, .auth-controller { animation: none; }
+  .controller-position { transition: none; }
+}

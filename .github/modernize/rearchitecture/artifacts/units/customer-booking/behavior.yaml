@@ -1,0 +1,34 @@
+unit: customer-booking
+side_effects:
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:28"
+    effect: "Load booking history and date availability on initialization."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:34"
+    effect: "Create a booking through the API and refresh booking history."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:21"
+    condition: "controllerCount equals 2"
+    behavior: "Show and submit player-two name."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:31"
+    condition: "availability is closed"
+    behavior: "Offer no time slots."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:36"
+    condition: "API returns conflict"
+    behavior: "Show already-booked slot message."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:35"
+    trigger: "timeout/network failure"
+    outcome: "Show API/database unavailable message."
+    contract: "No booking is presented as successful."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "frontend/src/app/features/customer/customer-dashboard.component.ts:34"
+    scope: "One booking request with an eight-second timeout race."
+    isolation: "none"
+    must_preserve: true

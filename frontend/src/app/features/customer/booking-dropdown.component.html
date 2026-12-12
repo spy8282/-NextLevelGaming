@@ -1,0 +1,36 @@
+<ng-template #gamepad>
+  <svg class="gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8 6c1.2.2 2.5.6 4 .6s2.8-.4 4-.6c2.3-.4 3.7 1.1 4.5 3.6l1.2 5.6c.5 2.4-.2 3.8-1.7 3.8-1.2 0-2.3-1.4-3.5-3H7.5c-1.2 1.6-2.3 3-3.5 3-1.5 0-2.2-1.4-1.7-3.8l1.2-5.6C4.3 7.1 5.7 5.6 8 6Z" />
+    <path d="M5 10.5h3m-1.5-1.5v3m9-1.5h.01m2-2h.01m0 4h.01m2-2h.01M9.5 8h5l-.5 2.5h-4z" />
+    <circle cx="9.5" cy="13.5" r="1" /><circle cx="14.5" cy="13.5" r="1" />
+  </svg>
+</ng-template>
+
+<label class="field-label" [id]="fieldId() + '-label'" [for]="fieldId()">{{ label() }}</label>
+<div class="dropdown" [class.expanded]="expanded" [class.opens-up]="opensUp">
+  <button #trigger class="trigger" type="button" role="combobox" [id]="fieldId()"
+    [attr.aria-labelledby]="fieldId() + '-label'" [attr.aria-describedby]="fieldId() + '-value'" [attr.aria-expanded]="expanded"
+    [attr.aria-controls]="fieldId() + '-list'" [attr.aria-activedescendant]="activeId"
+    aria-haspopup="listbox" [attr.aria-required]="selectionRequired() ? 'true' : null" [disabled]="disabled || !options().length"
+    (click)="toggle()" (keydown)="navigate($event)" (blur)="blur()">
+    @if (controllerIcon()) { <ng-container [ngTemplateOutlet]="gamepad" /> }
+    <span class="option-label">{{ selected?.label ?? placeholder() }}</span>
+    @if (selected?.detail; as detail) { <span class="price">{{ detail }}</span> }
+    <span hidden [id]="fieldId() + '-value'">{{ selected?.label ?? placeholder() }} {{ selected?.detail }}</span>
+    <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+  </button>
+
+  <div #menu class="menu" role="listbox" [id]="fieldId() + '-list'"
+    [attr.aria-labelledby]="fieldId() + '-label'" [attr.aria-hidden]="!expanded"
+    [style.max-height.px]="menuHeight">
+    @for (option of options(); track option.value; let index = $index) {
+      <div class="option" role="option" [id]="optionId(index)" [attr.aria-selected]="option.value === value"
+        [class.active]="expanded && activeIndex === index" (mousedown)="$event.preventDefault()" (click)="choose(option)">
+        @if (controllerIcon()) { <ng-container [ngTemplateOutlet]="gamepad" /> }
+        <span class="option-label">{{ option.label }}</span>
+        @if (option.detail) { <span class="price">{{ option.detail }}</span> }
+        <svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6" /></svg>
+      </div>
+    }
+  </div>
+</div>

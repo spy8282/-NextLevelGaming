@@ -1,0 +1,29 @@
+unit: admin-operations
+side_effects:
+  - source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:14"
+    effect: "Refresh revenue and booking data on load and every ten seconds."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:22"
+    effect: "Persist pricing and operating-hour changes through admin APIs."
+    must_preserve: true
+  - source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:20"
+    effect: "Cancel or soft-delete bookings after confirmation."
+    must_preserve: true
+branches:
+  - source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:18"
+    condition: "user confirms cancellation/deletion"
+    behavior: "Execute destructive admin action; otherwise do nothing."
+    must_preserve: true
+error_paths:
+  - source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:16"
+    trigger: "revenue, bookings, settings, or mutation API failure"
+    outcome: "Show error text and stop loading state."
+    contract: "Preserve backend error body when available."
+    must_preserve: true
+concurrency:
+  model: reactive
+  tx_boundary:
+    source_loc: "frontend/src/app/features/admin/admin-dashboard.component.ts:14"
+    scope: "Independent observable requests for revenue, bookings, and settings."
+    isolation: "none"
+    must_preserve: true

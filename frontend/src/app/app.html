@@ -1,0 +1,13 @@
+<header class="topbar">
+  <a class="brand" routerLink="/customer" aria-label="NextLevel Gaming home"><span class="brand-mark">✦</span><span><strong>NEXTLEVEL</strong><small>GAMING</small></span></a>
+  @if (!authPage()) {
+    <nav aria-label="Primary navigation">
+      @if (auth.currentUser(); as user) {
+        @if (user.role === 'Customer') { <a routerLink="/customer/bookings">My Bookings</a> }
+        <span class="user-pill"><span class="status-dot"></span>{{ user.name || user.email }}</span>
+        <button class="button secondary logout-button" type="button" (click)="logout()">Log out</button>
+      }
+    </nav>
+  }
+</header>
+<main class="page-shell"><router-outlet /></main>

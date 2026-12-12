@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NextLevelGaming.Api/NextLevelGaming.Api.csproj" />
+    <Project Path="src/NextLevelGaming.Application/NextLevelGaming.Application.csproj" />
+    <Project Path="src/NextLevelGaming.Domain/NextLevelGaming.Domain.csproj" />
+    <Project Path="src/NextLevelGaming.Infrastructure/NextLevelGaming.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+modules:
+  - name: app_shell
+    kind: config
+    source_loc: "frontend/src/app/app.ts:1"
+    used_by_units: [authentication, customer-booking, admin-operations]
+    fields:
+      - name: router
+        type: "Angular Router"
+      - name: currentUser
+        type: "Signal<AuthResponse | null>"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Keep the shell and session state stable while pages are split into reusable presentation components."
+  - name: auth_session
+    kind: store
+    source_loc: "frontend/src/app/core/auth.service.ts:6"
+    used_by_units: [authentication, customer-booking, admin-operations]
+    fields:
+      - name: storageKey
+        type: "string: nextlevel-auth"
+      - name: currentUser
+        type: "Signal<AuthResponse | null>"
+      - name: token
+        type: "JWT string"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Do not change storage shape or role semantics during visual redesign."

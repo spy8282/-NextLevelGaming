@@ -1,0 +1,68 @@
+units:
+  - name: authentication
+    trigger: page
+    trigger_detail: "GET /login and GET /register"
+    source_anchors:
+      - path: frontend/src/app/features/auth/auth.component.ts
+      - path: frontend/src/app/core/auth.service.ts
+      - path: frontend/src/app/app.routes.ts
+    exported_signature:
+      - method: "POST /api/auth/login -> AuthResponse"
+        source_loc: "frontend/src/app/core/auth.service.ts:14"
+        stability: frozen
+      - method: "POST /api/auth/register -> AuthResponse"
+        source_loc: "frontend/src/app/core/auth.service.ts:12"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: app_shell
+        used_fields: [router, currentUser]
+
+  - name: customer-booking
+    trigger: page
+    trigger_detail: "GET /customer"
+    source_anchors:
+      - path: frontend/src/app/features/customer/customer-dashboard.component.ts
+      - path: frontend/src/app/core/booking.service.ts
+    exported_signature:
+      - method: "GET /api/bookings/availability?date={date} -> Availability"
+        source_loc: "frontend/src/app/core/booking.service.ts:14"
+        stability: frozen
+      - method: "POST /api/bookings -> Booking"
+        source_loc: "frontend/src/app/core/booking.service.ts:13"
+        stability: frozen
+      - method: "GET /api/bookings/mine -> Booking[]"
+        source_loc: "frontend/src/app/core/booking.service.ts:12"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: authentication
+        via: "customerGuard and AuthService currentUser"
+    shared_refs:
+      - module: app_shell
+        used_fields: [router, currentUser]
+
+  - name: admin-operations
+    trigger: page
+    trigger_detail: "GET /admin"
+    source_anchors:
+      - path: frontend/src/app/features/admin/admin-dashboard.component.ts
+      - path: frontend/src/app/core/admin.service.ts
+    exported_signature:
+      - method: "GET /api/admin/bookings -> Booking[]"
+        source_loc: "frontend/src/app/core/admin.service.ts:12"
+        stability: frozen
+      - method: "GET /api/admin/revenue -> RevenueSummary"
+        source_loc: "frontend/src/app/core/admin.service.ts:15"
+        stability: frozen
+      - method: "GET /api/admin/settings -> AdminSettings"
+        source_loc: "frontend/src/app/core/admin.service.ts:16"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: authentication
+        via: "adminGuard and AuthService currentUser"
+    shared_refs:
+      - module: app_shell
+        used_fields: [router, currentUser]

@@ -1,0 +1,67 @@
+<header class="bookings-heading">
+  <h1>{{ bookingId ? 'Booking details' : 'My Bookings' }}</h1>
+  <div class="heading-actions">
+    @if (bookingId) { <a class="button secondary" routerLink="/customer/bookings">All bookings</a> }
+    <a class="button" routerLink="/customer" fragment="booking">Book new session</a>
+  </div>
+</header>
+
+@if (error()) {
+  <div class="card bookings-empty" role="status"><p>Unable to load your bookings.</p><button type="button" class="button secondary" (click)="load()">Try again</button></div>
+} @else if (bookings() === null) {
+  <div class="bookings-grid" role="status"><div class="screen-skeleton">Loading your bookings…</div><div class="screen-skeleton" aria-hidden="true"></div></div>
+} @else if (bookingId) {
+  @if (selected(); as booking) {
+    <article class="card details">
+      <h2>Screen {{ booking.screenNumber }}</h2>
+      <p>{{ formatDate(booking) }} · {{ timeRange(booking) }} IST</p>
+      <dl>
+        <div><dt>Booking reference</dt><dd>{{ booking.id }}</dd></div>
+        <div><dt>Customer</dt><dd>{{ customer()?.name || customer()?.email }}</dd></div>
+        <div><dt>Duration</dt><dd>{{ duration(minutes(booking)) }}</dd></div>
+        <div><dt>Controller count</dt><dd>{{ booking.controllerCount }}</dd></div>
+        <div><dt>Player 1</dt><dd>{{ booking.playerOneName || '—' }}</dd></div>
+        @if (booking.controllerCount > 1) { <div><dt>Player 2</dt><dd>{{ booking.playerTwoName || '—' }}</dd></div> }
+        <div><dt>Booking amount</dt><dd>{{ money(booking.totalAmount) }}</dd></div>
+        <div><dt>Payment status</dt><dd>{{ payment(booking) }}</dd></div>
+        <div><dt>Booking status</dt><dd>{{ status(booking, now()) }}</dd></div>
+        @if (booking.refundedAmount) { <div><dt>Refund recorded</dt><dd>{{ money(booking.refundedAmount) }}</dd></div> }
+      </dl>
+    </article>
+  } @else {
+    <div class="card bookings-empty"><p>Booking unavailable.</p><a class="button secondary" routerLink="/customer/bookings">Back to My Bookings</a></div>
+  }
+} @else {
+  <div class="booking-tabs" role="tablist" aria-label="Booking history">
+    @for (tab of tabs; track tab; let index = $index) {
+      <button type="button" role="tab" [id]="tab + '-tab'" [attr.aria-controls]="tab + '-panel'"
+        [attr.aria-selected]="activeTab() === tab" [attr.tabindex]="activeTab() === tab ? 0 : -1"
+        (click)="activeTab.set(tab)" (keydown)="tabKeys($event, index)">{{ tab }}</button>
+    }
+  </div>
+  <section role="tabpanel" id="Upcoming-panel" aria-labelledby="Upcoming-tab" [hidden]="activeTab() !== 'Upcoming'" tabindex="0">
+    <div class="bookings-grid">
+      @for (booking of upcoming(); track booking.id) { <app-customer-booking-card [booking]="booking" [now]="now()" [showCountdown]="true" /> }
+      @empty { <div class="card bookings-empty"><span aria-hidden="true">◷</span><p>No upcoming sessions.</p></div> }
+    </div>
+  </section>
+  <section role="tabpanel" id="Completed-panel" aria-labelledby="Completed-tab" [hidden]="activeTab() !== 'Completed'" tabindex="0">
+    <div class="completed-summary"><span>Total gaming time <strong>{{ duration(completedMinutes()) }}</strong></span><span>Total spending <strong>{{ money(completedSpending()) }}</strong></span></div>
+    <div class="bookings-grid">
+      @for (booking of completed(); track booking.id) { <app-customer-booking-card [booking]="booking" [now]="now()" [rebook]="true" [earnedPoints]="earned(booking.id)" /> }
+      @empty { <div class="card bookings-empty"><span aria-hidden="true">✓</span><p>No completed sessions yet.</p></div> }
+    </div>
+    @if (awaiting().length) {
+      <h2 class="awaiting-heading">Past sessions awaiting completion</h2>
+      <div class="bookings-grid">
+        @for (booking of awaiting(); track booking.id) { <app-customer-booking-card [booking]="booking" [now]="now()" /> }
+      </div>
+    }
+  </section>
+  <section role="tabpanel" id="Cancelled-panel" aria-labelledby="Cancelled-tab" [hidden]="activeTab() !== 'Cancelled'" tabindex="0">
+    <div class="bookings-grid">
+      @for (booking of cancelled(); track booking.id) { <app-customer-booking-card [booking]="booking" [now]="now()" /> }
+      @empty { <div class="card bookings-empty"><span aria-hidden="true">×</span><p>No cancelled bookings.</p></div> }
+    </div>
+  </section>
+}

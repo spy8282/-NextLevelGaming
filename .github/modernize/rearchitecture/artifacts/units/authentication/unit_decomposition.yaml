@@ -1,0 +1,7 @@
+unit: authentication
+commit: false
+candidate_splits:
+  - id: "frontend/src/app/features/auth/auth.component.ts:1"
+    drivers: [concern_split, reuse_split]
+    rationale: "The route page can separate visual form presentation from authentication request orchestration while preserving the same service and redirect contract."
+    source_slice: {file: frontend/src/app/features/auth/auth.component.ts, lines: [1, 52]}

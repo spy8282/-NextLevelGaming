@@ -1,0 +1,29 @@
+flows:
+  - name: jwt-session
+    medium: jwt-claim
+    key: nextlevel-auth
+    writer:
+      unit: authentication
+      source_loc: "frontend/src/app/core/auth.service.ts:17"
+    reader:
+      unit: customer-booking
+      source_loc: "frontend/src/app/core/booking.service.ts:15"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Login then create a booking using the persisted bearer token."
+    notes: "The same local-storage session authorizes customer calls."
+  - name: jwt-admin-session
+    medium: jwt-claim
+    key: nextlevel-auth
+    writer:
+      unit: authentication
+      source_loc: "frontend/src/app/core/auth.service.ts:17"
+    reader:
+      unit: admin-operations
+      source_loc: "frontend/src/app/core/auth.interceptor.ts:4"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Login as admin and load the admin dashboard and settings."
+    notes: "Admin routes also depend on the role claim and bearer token."

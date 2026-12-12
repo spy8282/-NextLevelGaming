@@ -1,0 +1,21 @@
+unit: customer-booking
+bindings:
+  - type: route-declaration
+    name: "/customer with customerGuard"
+    source_loc: "frontend/src/app/app.routes.ts:10"
+    target: "CustomerDashboardComponent"
+    must_appear_in_target: true
+    notes: "Customer role remains required."
+  - type: di-registration
+    name: "BookingService providedIn root"
+    source_loc: "frontend/src/app/core/booking.service.ts:9"
+    target: "BookingService"
+    must_appear_in_target: true
+    notes: "Preserve the existing API service."
+runtime_config:
+  - key: "API proxy /api -> http://localhost:5028"
+    source_loc: "frontend/proxy.conf.json:3"
+    source: properties-file
+    default_value: "http://localhost:5028"
+    must_appear_in_target: true
+    notes: "Development routing only; do not hardcode API secrets in Angular."
